@@ -426,8 +426,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="herocopy">
       <div class="eyebrow"><span class="stripe"></span>Cal Poly &nbsp;/&nbsp; ME 4305 &nbsp;/&nbsp; Fall 2026</div>
       <h1>Romi</h1>
-      <p class="lead">Anirudh Sriram and I built this Pololu Romi for our mechatronics final. Once we pressed start, it had to change lanes, push a cup, weave between ping-pong balls, and back into its starting spot.</p>
-      <p class="joint">We shared the work equally, from mounting and wiring the sensors to writing the MicroPython code, testing it on the track, and fixing bugs.</p>
+      <p class="lead">Anirudh Sriram and I constructed this Pololu Romi for our mechatronics project. After we pressed start, Romi had to switch lanes, push a cup, go between the ping-pong balls and finally back up to its initial position.</p>
+      <p class="joint">Both of us contributed equally to mounting and wiring the sensors, writing the MicroPython program, debugging and testing Romi.</p>
       <div class="actions">
         <a class="primary" href="https://youtube.com/shorts/P9D-BAg3FNM" aria-label="Watch a full practice run on YouTube, 2 minutes 28 seconds"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>Watch a full run</a>
         <a class="textlink" href="#runs">All four videos</a>
@@ -442,7 +442,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section class="course dark" id="course" aria-labelledby="course-title">
   <div class="wrap">
     <div class="section-head"><h2 id="course-title">The course</h2><div class="legend"><span><i></i>Printed line</span><span><i class="dashes"></i>Off the line</span></div></div>
-    <p class="course-intro">When all 13 sensors saw white during a lane change, we wanted Romi to keep driving. At the end of the line at CP7, we wanted it to stop. We used a state machine so Romi could tell those situations apart.</p>
+    <p class="course-intro">When switching lanes, if all 13 sensors detected white, we wanted Romi to continue moving. At the end of the line at CP7, we wanted it to stop. A state machine was implemented to distinguish these cases.</p>
     <div class="legs" aria-label="Choose a maneuver" role="group" hidden>
       <button data-stage="lane" aria-pressed="true">Lane change</button>
       <button data-stage="garage" aria-pressed="false">Garage</button>
@@ -503,32 +503,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="stages" aria-live="polite" aria-atomic="true">
         <article id="stage-lane">
           <div class="locator">Start to CP1</div><h3>Changing lanes</h3>
-          <p>The lines were 200 mm apart. We used wheel speeds and heading to estimate how far Romi had moved sideways. It had to see white for 60 ms and travel at least halfway across before it could accept another line.</p>
+          <p>The distance between the lines was 200 mm. Using the heading and wheel speeds, we estimated the lateral distance travelled by Romi. To accept a new line, Romi needed to see white for 60 ms and move at least halfway across.</p>
           <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/tasklane.py#L387-L427">tasklane.py</a>
         </article>
         <article id="stage-garage">
           <div class="locator">CP1 past CP2</div><h3>Finding the wall</h3>
-          <p>Our sensors couldn’t reliably tell the CP2 dot from the line. We waited for Romi to straighten out after the bend and lose the line for 300 ms. Romi turned toward the wall and backed up once a bumper stayed pressed for 60 ms.</p>
+          <p>Our sensors had trouble distinguishing between the line and the dot at CP2, so we waited until Romi came out of the curve, straightened out and lost the line for 300 ms. Romi turned towards the wall, drove up to it and backed away once a bumper stayed pressed for 60 ms.</p>
           <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/taskgarage.py#L164-L215">taskgarage.py</a>
         </article>
         <article id="stage-cup">
           <div class="locator">Garage to CP3</div><h3>Pushing the cup</h3>
-          <p>The cross on the exit line told Romi where to turn. Once it faced the cup, the inertial sensor helped it stay straight while the encoders measured the push. Romi then backed up to the intersection and turned toward CP3.</p>
+          <p>The cross mark on the exit line indicated where to turn. After Romi faced the cup, the inertial sensor was used to maintain straight motion and the encoders measured the distance travelled while pushing the cup. Then it backed up to the intersection and turned towards CP3.</p>
           <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/taskgarage.py#L253-L390">taskgarage.py</a>
         </article>
         <article id="stage-loop">
           <div class="locator">CP3 to CP5</div><h3>Counting one lap</h3>
-          <p>Romi crossed the same dot twice on a full run. We added up each change in heading as it drove clockwise. Near a full turn, the heading also had to be within 0.08 rad of the entry direction. Romi could then drive straight across the 150 mm gap.</p>
+          <p>In one complete lap of the CP4 loop, Romi passed over the same dot twice. The total change in heading was accumulated while going clockwise. Near the end of the lap, the heading also had to be within 0.08 rad of the incoming direction. Then Romi could go straight across the 150 mm gap.</p>
           <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/taskroute.py#L136-L156">taskroute.py</a>
         </article>
         <article id="stage-slalom">
           <div class="locator">CP5 to CP7</div><h3>Slowing for the slalom</h3>
-          <p>Three ping-pong balls sat on washers next to the bends. After the gap, we cut the base wheel speed in half and kept the same steering gain. That gave Romi more time to turn before it reached each ball.</p>
+          <p>There were three ping-pong balls placed on washers beside the curves. To give Romi more time to turn before reaching the balls, we reduced the base wheel speed by half after the gap but maintained the same steering gain.</p>
           <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/taskroute.py#L204-L215">taskroute.py</a>
         </article>
         <article id="stage-finish">
           <div class="locator">CP7 to CP8</div><h3>Backing into the start</h3>
-          <p>CP8 was the same spot as CP0. When the front sensors passed the end of the line at CP7, Romi moved its axle into position and stopped. It turned 43° clockwise, waited for both wheels to settle and backed up using heading and encoder feedback.</p>
+          <p>CP8 was at the same spot as CP0. When the front sensors went past the end of the line at CP7, Romi moved forward to position its axle and stopped. It rotated 43° clockwise, waited for both wheels to stabilize and backed up using encoder and heading information.</p>
           <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/cp8finish_source.py#L29-L98">cp8finish_source.py</a>
         </article>
       </div>
@@ -539,8 +539,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div>
     <div class="eyebrow"><span class="stripe"></span>Debugging the garage exit</div>
     <h2 id="garage-title">We found the line and still drove over it.</h2>
-    <p>When Romi backed away from the wall, its front sensors trailed the wheels. The array could be centered on the exit line while the robot was still pointing across it. As soon as we drove forward, we lost the line again.</p>
-    <p>We made Romi brake when it saw the stripe and gave it more time to finish turning. We cut the allowed heading error in half and set the base wheel speed to 1.2 rad/s for the exit.</p>
+    <p>While Romi was backing away from the wall, the front sensors trailed the wheels. The sensor array could be centered on the exit line even though the robot was still at an angle to it. But immediately after moving forward, we would lose the line again.</p>
+    <p>To allow more time for rotation, we made Romi brake on detecting the stripe and halved the heading error tolerance. The base wheel speed was set to 1.2 rad/s for the exit.</p>
     <a class="source" href="https://github.com/plevin03/romi-me4305/blob/main/firmware/taskgarage.py#L217-L250"><svg class="ico" aria-hidden="true"><use href="#code"/></svg>Garage exit logic</a>
   </div>
   <figure class="alignment">
@@ -584,8 +584,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <h2 id="control-title">How the wheels steer</h2>
   <div class="control-grid">
     <div class="explain">
-      <p>We calibrated all 13 sensors on the same black paper. The first one read about <strong>2,798</strong> counts and the fifth read <strong>1,870</strong>. If we averaged their positions using those raw readings, the first sensor would have more say in where the line was.</p>
-      <p>We recorded black and white for each sensor, scaled its reading between zero and one, then took a weighted average of the sensor positions. A line to the left gives a positive offset. Romi slows its left wheel and speeds up its right wheel to turn back toward the line.</p>
+      <p>All 13 sensors were calibrated using black and white paper. On black paper, the first sensor read about <strong>2,798</strong> counts and the fifth read <strong>1,870</strong>. Using these raw values to calculate the weighted average of the sensor positions would give more weight to the first sensor.</p>
+      <p>For each sensor, we use the black and white readings to normalize its current reading to a range of 0 to 1. Then we calculate the weighted average of the sensor locations. A positive offset means the line is to the left. Romi turns towards the line by decreasing the left wheel speed and increasing the right wheel speed.</p>
       <div class="excerpt">
         <pre><code>correction = max(<span class="small-break">
     </span>-ROUTE_STEERING_MAX, min(
@@ -597,11 +597,11 @@ self.command_wheels(<span class="small-break">
     </span>base + correction)</code></pre>
         <a href="https://github.com/plevin03/romi-me4305/blob/main/firmware/taskroute.py#L204-L215">taskroute.py · lines 204–215</a>
       </div>
-      <p class="control-note">Before the slalom, the base wheel speed drops from 2.8 to 2.3 rad/s when the line is at least 9 mm off center. We also limited the steering correction to 1.45 rad/s.</p>
+      <p class="control-note">Before the slalom, we reduced the base wheel speed from 2.8 to 2.3 rad/s when the line was at least 9 mm away from the middle of the array and limited the steering correction to 1.45 rad/s.</p>
     </div>
     <figure class="demo dark">
       <div class="demo-head"><h3>Move the line</h3><button class="reset" type="button" id="center">Center</button></div>
-      <p>Drag the stripe to see the wheel speeds the code requests.</p>
+      <p>Move the stripe to see what wheel speeds are requested by the program.</p>
       <div class="guide">
         <span>Left</span>
         <output id="position" for="offset">8 mm left</output>
@@ -625,10 +625,10 @@ self.command_wheels(<span class="small-break">
     <summary>How the four MicroPython tasks work together</summary>
     <div class="task-grid">
       <div>
-        <p>Our NUCLEO-L476RG runs a cooperative scheduler. Each task gives up control so the next one can run. We gave the two wheel tasks the highest priority. Each one gets two scheduled updates per navigation cycle.</p>
-        <p>Every 20 ms, the navigation task reads the line array, BNO055 inertial sensor and bumpers, checks the current maneuver, and writes two wheel speeds. The lower-priority user task handles the blue pushbutton, serial commands and logs.</p>
-        <p>Every 10 ms during forward tracking, each wheel task compares its target speed with the speed measured by its encoder. The proportional term reacts to the current error. The integral term corrects for a wheel that runs a little too slow or too fast over time. If adding more error would push the voltage further beyond ±4 V, the controller holds the integral steady.</p>
-        <p>We used speed feedback while backing out of the garage so Romi could brake on the stripe. On the final reverse, the firmware converts the negative speed requests directly into voltages. The encoders still measure distance and the inertial sensor keeps Romi on heading.</p>
+        <p>The NUCLEO-L476RG runs a cooperative scheduling system where every task voluntarily yields execution to other tasks. The two wheel tasks have been assigned the highest priority and receive two scheduled calls per navigation cycle.</p>
+        <p>Every 20 ms the navigation task samples the line array, BNO055 inertial sensor and bumpers, decides what action to perform and outputs two wheel speed requests. The lower-priority user task manages the blue button, serial communication and logging.</p>
+        <p>Every 10 ms during forward movement along the line, both wheel tasks compare the desired speed with the actual speed obtained from their respective encoders. The proportional part of the PI controller acts on the instantaneous error, while the integral part compensates for persistent errors in wheel speed. The integral stays the same if updating it would push the voltage further beyond the limits (±4 V).</p>
+        <p>Speed feedback was used for reversing out of the garage so that Romi could stop on the stripe. During the last reversal, negative speed requests are simply converted into output voltages. The encoders are still used to measure the distance travelled and the inertial sensor helps maintain Romi's heading.</p>
       </div>
       <figure>
         <svg viewBox="0 0 470 312" role="img" aria-labelledby="tasks-title tasks-desc">
@@ -666,8 +666,8 @@ self.command_wheels(<span class="small-break">
     <div>
       <div class="eyebrow"><span class="stripe"></span>December 17–18, 2026</div>
       <h2 id="runs-title">Practice and demo day</h2>
-      <p>The night before the demo, Romi kept making it all the way back to CP8. Getting three full runs on video was the easy part. The next day, our official run ended at CP4, the loop.</p>
-      <p>We never figured out why. If I had another day with Romi, I’d log the total turn angle and the current state at CP4. My first question would be whether Romi ever switched from following the loop to driving straight across the gap.</p>
+      <p>The night before the demonstration, Romi was able to go all the way to CP8 several times. It was quite simple to film three complete runs. But the next day during our official run we stopped at CP4 (the loop).</p>
+      <p>We did not find an explanation for this. If I had another day with Romi, I would record the total angle turned and the state at CP4. The first thing I would check is whether Romi changed from following the loop to driving straight across the gap.</p>
     </div>
     <div class="recordings">
       <div class="video-key">YouTube recordings <span>Video length</span></div>
