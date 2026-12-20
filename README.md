@@ -2,7 +2,7 @@
 
 A MicroPython control project for a differential-drive Romi navigating a multi-stage course using reflectance sensing, wheel encoders, an IMU, and bumper switches. Developed by team mecha22 for the Fall 2026 final demonstration.
 
-**Project portfolio:** https://ani0630.github.io/romi-me4305/ 
+**Project portfolio:** https://plevin03.github.io/romi-me4305/ 
 
 ## Contents
 
